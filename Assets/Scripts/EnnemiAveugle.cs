@@ -150,6 +150,8 @@ public class EnnemiAveugle : MonoBehaviour
     // ---------------------------------------------------------------- BOUCLE
     private void Update()
     {
+        if (!agent.isOnNavMesh) return;
+
         if (animateur != null)
             animateur.SetFloat(pVitesse, agent.velocity.magnitude, 0.1f, Time.deltaTime);
 
@@ -301,6 +303,7 @@ public class EnnemiAveugle : MonoBehaviour
 
     private bool Arrive()
     {
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh) return false;
         return !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.3f;
     }
 
