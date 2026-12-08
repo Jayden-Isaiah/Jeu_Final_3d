@@ -71,7 +71,8 @@ public class EnnemiAveugle : MonoBehaviour
     [SerializeField] private AudioSource sourceAudio;
     [SerializeField] private AudioClip sonAlerte;
     [SerializeField] private AudioClip sonAttaque;
-
+    [SerializeField] private float damageCooldown = 3f;
+    private float lastDamageTime = -Mathf.Infinity;
     public Etat EtatActuel { get; private set; } = Etat.Repos;
 
     private NavMeshAgent agent;
@@ -119,6 +120,7 @@ public class EnnemiAveugle : MonoBehaviour
     // ---------------------------------------------------------------- OUIE
     private void EntendreBruit(Vector3 position, float portee)
     {
+        //Debug.Log($"Heard noise: range {portee}, at {position}");
         if (EtatActuel == Etat.Attaque || EtatActuel == Etat.Alerte) return;
 
         float entendu = portee * multiplicateurOuie;
@@ -150,6 +152,8 @@ public class EnnemiAveugle : MonoBehaviour
     // ---------------------------------------------------------------- BOUCLE
     private void Update()
     {
+        if (!agent.isOnNavMesh) return;
+
         if (animateur != null)
             animateur.SetFloat(pVitesse, agent.velocity.magnitude, 0.1f, Time.deltaTime);
 
@@ -301,6 +305,7 @@ public class EnnemiAveugle : MonoBehaviour
 
     private bool Arrive()
     {
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh) return false;
         return !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.3f;
     }
 
@@ -350,5 +355,14 @@ public class EnnemiAveugle : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, 7f * multiplicateurOuie);     // portee d'un pas de marche
         Gizmos.color = new Color(1f, 0.5f, 0f);
         Gizmos.DrawWireSphere(transform.position, 15f * multiplicateurOuie);    // portee d'un pas de course
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!collision.gameObject.CompareTag("Player")) return;
+        if (Time.time < lastDamageTime + damageCooldown) return;
+
+        lastDamageTime = Time.time;
+        GameManager.instance.PlayerTakesDamage();
     }
 }

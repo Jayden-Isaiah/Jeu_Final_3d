@@ -11,6 +11,7 @@ public static class SystemeBruit
 
     public static void Emettre(Vector3 position, float portee)
     {
+        //Debug.Log($"Emettre: {portee} m, listeners: {BruitEmis?.GetInvocationList().Length ?? 0}");
         BruitEmis?.Invoke(position, portee);
     }
 }
