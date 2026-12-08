@@ -120,6 +120,7 @@ public class EnnemiAveugle : MonoBehaviour
     // ---------------------------------------------------------------- OUIE
     private void EntendreBruit(Vector3 position, float portee)
     {
+        //Debug.Log($"Heard noise: range {portee}, at {position}");
         if (EtatActuel == Etat.Attaque || EtatActuel == Etat.Alerte) return;
 
         float entendu = portee * multiplicateurOuie;

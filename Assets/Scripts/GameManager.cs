@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         if (instance == null) instance = this;
-        ui_batterie.text = nbr_batterie + "/" + max_batterie;
+        ui_batterie.text = "Batterie : " + nbr_batterie + "/" + max_batterie;
     }
 
     void Update()
@@ -26,17 +26,25 @@ public class GameManager : MonoBehaviour
     public void CollectBatterie()
     {
         nbr_batterie++;
-        ui_batterie.text = nbr_batterie + "/" + max_batterie;
+        ui_batterie.text = "Batterie : " + nbr_batterie + "/" + max_batterie;
     }
 
     public void BatterieInstaller()
     {
         nbr_batterie--;
-        ui_batterie.text = nbr_batterie + "/" + max_batterie;
+        ui_batterie.text = "Batterie : " + nbr_batterie + "/" + max_batterie;
     }
 
-    public void PlayerTakesDamage() 
+    public void PlayerTakesDamage()
     {
+        if (hp_joueur <= 0) return;
+
         hp_joueur -= 25;
+        if (hp_joueur <= 0)
+        {
+            hp_joueur = 0;
+            GameOverUI.instance.Show();
+        }
+        Debug.Log("PLAYER IS DEAD!");
     }
 }
