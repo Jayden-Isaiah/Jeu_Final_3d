@@ -6,10 +6,6 @@
 #### **Jayden-Isaiah Saint-Cyr**
 #### **Arris Haddad**
 
-## Description
-
-Nous avons mis en place les bases du projet pour faciliter les prochaines itérations du projet. Nous avons réalisé un personnage capable de se déplacer dans la scène et d'entrer en collision avec les murs. Le décor sera amélioré plus tard ; pour le moment, il s'agit simplement d'un prototype de sa version finale. Finalement, l'environnement du jeu est en place. La fonction principale est de collecter des batteries et de les insérer dans des panneaux.
-
 **Version Unity:**  6000.2.2f1
 
 **Bouger:** WASD ou les flèches
