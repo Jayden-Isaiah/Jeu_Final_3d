@@ -8,18 +8,12 @@
 
 ## Description
 
-Nous avons mis en place les bases du projet pour faciliter les prochaines itérations du projet. Nous avons réalisé un personnage capable de se déplacer dans la scène et entrer en collision avec les murs, du décor, le décor sera amélioré plus tard, pour le moment, ils sont simplement un prototype de leurs versions finales. Finalement, l'environnement du jeu est en place. La fonction principale, collecter des batteries et les insérer dans des panneau.
+Nous avons mis en place les bases du projet pour faciliter les prochaines itérations du projet. Nous avons réalisé un personnage capable de se déplacer dans la scène et d'entrer en collision avec les murs. Le décor sera amélioré plus tard ; pour le moment, il s'agit simplement d'un prototype de sa version finale. Finalement, l'environnement du jeu est en place. La fonction principale est de collecter des batteries et de les insérer dans des panneaux.
 
 **Version Unity:**  6000.2.2f1
 
 **Bouger:** WASD ou les flèches
 **Intéraction:** E
-
-## Rôles
-
-Kevin|Arias|Jayden
----|---|---
-Décors & Scripts intéractif | Environnement 3D & Caméra | Personnage & Environnement 3D
 
 ## Ressources externes
 
