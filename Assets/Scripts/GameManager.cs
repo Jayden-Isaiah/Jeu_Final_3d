@@ -6,6 +6,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] public int nbr_batterie = 0;
     [SerializeField] public int max_batterie = 3;
     [SerializeField] private TextMeshProUGUI ui_batterie;
+    [SerializeField] public float hp_joueur = 100.0f;
+
 
     public static GameManager instance;
 
@@ -31,5 +33,10 @@ public class GameManager : MonoBehaviour
     {
         nbr_batterie--;
         ui_batterie.text = nbr_batterie + "/" + max_batterie;
+    }
+
+    public void PlayerTakesDamage() 
+    {
+        hp_joueur -= 25;
     }
 }

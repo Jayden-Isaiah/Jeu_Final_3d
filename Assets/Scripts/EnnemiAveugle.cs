@@ -71,7 +71,8 @@ public class EnnemiAveugle : MonoBehaviour
     [SerializeField] private AudioSource sourceAudio;
     [SerializeField] private AudioClip sonAlerte;
     [SerializeField] private AudioClip sonAttaque;
-
+    [SerializeField] private float damageCooldown = 3f;
+    private float lastDamageTime = -Mathf.Infinity;
     public Etat EtatActuel { get; private set; } = Etat.Repos;
 
     private NavMeshAgent agent;
@@ -353,5 +354,14 @@ public class EnnemiAveugle : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position, 7f * multiplicateurOuie);     // portee d'un pas de marche
         Gizmos.color = new Color(1f, 0.5f, 0f);
         Gizmos.DrawWireSphere(transform.position, 15f * multiplicateurOuie);    // portee d'un pas de course
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!collision.gameObject.CompareTag("Player")) return;
+        if (Time.time < lastDamageTime + damageCooldown) return;
+
+        lastDamageTime = Time.time;
+        GameManager.instance.PlayerTakesDamage();
     }
 }
